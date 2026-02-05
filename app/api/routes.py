@@ -1,8 +1,10 @@
 from fastapi import APIRouter
-from app.services.logic import process_name
+from app.services.logic import create_item,get_items
+from app.models.schemas import Item
 router=APIRouter()
-
-@router.get("/hello/{name}")
-async def hello(name:str):
-    result=process_name(name)
-    return {"msg":result}
+@router.post("/items")
+async def add(item:Item):
+    return create_item(item)
+@router.get("/items")
+async def list_all():
+    return get_items()
