@@ -4,7 +4,7 @@ from app.models.schemas import Item
 router=APIRouter()
 @router.post("/items")
 async def add(item:Item):
-    return create_item(item)
+    return await create_item(item)
 @router.get("/items")
 async def list_all():
-    return get_items()
+    return await get_items()
